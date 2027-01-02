@@ -19,7 +19,7 @@ class Database:
             connection.execute("""
                 CREATE TABLE IF NOT EXISTS planets (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL UNIQUE,
+                name TEXT NOT NULL UNIQUE COLLATE NOCASE,
                 mass REAL NOT NULL,
                 radius REAL NOT NULL,
                 orbital_period REAL NOT NULL
@@ -76,7 +76,7 @@ class Database:
             cursor.execute("""
                 SELECT * 
                 FROM planets
-                WHERE name = ? COLLATE NOCASE;
+                WHERE name LIKE ? COLLATE NOCASE;
             """, (name,))
             ligne = cursor.fetchone()
             if ligne is not None:
